@@ -314,6 +314,13 @@ def _trocar_codigo_google(
         )
 
         if resp_token.status_code != 200:
+            print("STATUS GOOGLE:", resp_token.status_code)
+
+            try:
+                print("ERRO GOOGLE:", resp_token.json().get("error"))
+            except ValueError:
+                print("Resposta do Google não reconhecida.")
+
             raise ValueError(
                 "Falha ao trocar código de autorização com o Google."
             )
