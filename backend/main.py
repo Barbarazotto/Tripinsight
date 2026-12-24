@@ -1246,11 +1246,17 @@ Equipe TripInsight
 
 @app.get("/")
 def home():
+    return RedirectResponse(
+        url="/frontend/index.html",
+        status_code=307
+    )
 
+
+@app.get("/health")
+def health():
     return {
         "mensagem": "TripInsight API funcionando!"
     }
-
 
 # =====================================================
 # CADASTRO
