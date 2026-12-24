@@ -2,35 +2,25 @@
 <html lang="pt-BR">
 
 <head>
-
     <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <meta name="description"
-          content="Conheça a história, o propósito, a missão e os valores do TripInsight.">
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Conheça a história, o propósito, a missão e os valores do TripInsight.">
     <meta name="theme-color" content="#2563eb">
 
     <title>Sobre nós | TripInsight</title>
-    <link rel="icon" type="image/png" href="./favicon.png">
+
+    <link rel="icon" type="image/png" href="./favicon.png?v=2">
 
     <script src="../JS/preferencias.js"></script>
     <script src="../JS/auth.js"></script>
 
-    <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
     <link rel="stylesheet" href="../css/sobre.css">
-
     <link rel="stylesheet" href="../css/header.css">
-
     <link rel="stylesheet" href="../css/preferencias.css">
-
     <link rel="stylesheet" href="../css/avisos.css">
-
-<link rel="stylesheet" href="../css/rodape.css">
+    <link rel="stylesheet" href="../css/rodape.css">
 </head>
 
 <body>
@@ -39,50 +29,55 @@
         Ir para o conteúdo principal
     </a>
 
-    <!-- CABEÇALHO COMPARTILHADO -->
-
     <div id="headerTripInsight"></div>
 
-    <main id="conteudoPrincipal">
+    <main id="conteudoPrincipal" class="sobre-pagina" tabindex="-1">
 
-        <!-- BANNER PRINCIPAL -->
+        <!-- ABERTURA CINEMATOGRÁFICA -->
 
-        <section class="sobre-hero">
+        <section class="sobre-hero" aria-labelledby="tituloSobre">
+
+            <div class="sobre-hero-foto" aria-hidden="true"></div>
+            <div class="sobre-hero-luz" aria-hidden="true"></div>
 
             <div class="sobre-hero-conteudo">
 
                 <span class="hero-etiqueta">
-
-                    <i class="fa-solid fa-compass"
-                       aria-hidden="true"></i>
-
-                    CONHEÇA NOSSA ESSÊNCIA
-
+                    <i class="fa-solid fa-compass" aria-hidden="true"></i>
+                    Nossa essência
                 </span>
 
-                <h1>
-
+                <h1 id="tituloSobre">
                     Grandes jornadas começam
-
-                    <span>com um propósito.</span>
-
+                    <em>com um propósito.</em>
                 </h1>
 
                 <p>
-                    Conectamos pessoas, destinos e histórias
-                    para transformar a maneira como você
-                    descobre o mundo.
+                    Conectamos pessoas, destinos e histórias para
+                    transformar a maneira como você descobre o mundo.
                 </p>
 
-                <a href="#quemSomos" class="botao-hero">
-
+                <a href="#quemSomos" class="sobre-botao sobre-botao-claro">
                     Conheça nossa história
-
-                    <i class="fa-solid fa-arrow-down"
-                       aria-hidden="true"></i>
-
+                    <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
                 </a>
 
+            </div>
+
+            <div class="sobre-voo" aria-hidden="true">
+
+                <div class="sobre-voo-orbita"></div>
+                <div class="sobre-voo-ponto"></div>
+
+                <div class="sobre-voo-aviao">
+                    <i class="fa-solid fa-plane"></i>
+                </div>
+
+            </div>
+
+            <div class="sobre-hero-local">
+                <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                Rio de Janeiro, Brasil
             </div>
 
         </section>
@@ -92,24 +87,25 @@
 
         <div class="navegacao-container">
 
-            <nav class="navegacao"
-                 aria-label="Localização da página">
+            <nav class="navegacao" aria-label="Localização da página">
 
                 <a href="index.html">
-
-                    <i class="fa-solid fa-house"
-                       aria-hidden="true"></i>
-
+                    <i class="fa-solid fa-house" aria-hidden="true"></i>
                     Início
-
                 </a>
 
-                <i class="fa-solid fa-chevron-right"
-                   aria-hidden="true"></i>
+                <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
 
-                <span aria-current="page">
-                    Sobre nós
-                </span>
+                <span aria-current="page">Sobre nós</span>
+
+            </nav>
+
+            <nav class="sobre-atalhos" aria-label="Seções da página Sobre nós">
+
+                <a href="#quemSomos">Quem somos</a>
+                <a href="#nossaHistoria">Nossa história</a>
+                <a href="#diferenciais">O TripInsight</a>
+                <a href="#identidade">Nossa identidade</a>
 
             </nav>
 
@@ -118,73 +114,344 @@
 
         <!-- QUEM SOMOS -->
 
-        <section class="quem-somos" id="quemSomos">
+        <section class="quem-somos sobre-secao" id="quemSomos">
 
-            <div class="quem-somos-imagem">
-
-                <img
-                    src="../image/destinos/lencois-maranhenses.jpg"
-                    alt="Paisagem natural dos Lençóis Maranhenses"
-                    loading="lazy"
-                >
-
-                <div class="imagem-destaque">
-
-                    <i class="fa-solid fa-earth-americas"
-                       aria-hidden="true"></i>
-
-                    <div>
-
-                        <strong>O mundo é feito de histórias.</strong>
-
-                        <span>Qual será a sua?</span>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-            <div class="quem-somos-conteudo">
+            <div class="quem-somos-conteudo sobre-revelar">
 
                 <span class="subtitulo">
-                    PRAZER, SOMOS O TRIPINSIGHT
+                    Prazer, somos o TripInsight
                 </span>
 
                 <h2>
-
                     Mais do que viajar,
-
+                    <br>
                     <span>viver histórias.</span>
+                </h2>
 
+                <p class="sobre-introducao">
+                    O TripInsight nasceu com o propósito de transformar
+                    a maneira como as pessoas descobrem, planejam e
+                    vivenciam suas viagens.
+                </p>
+
+                <p>
+                    Viajar vai muito além de conhecer novos lugares.
+                    É descobrir culturas, superar desafios, criar
+                    conexões e colecionar memórias que permanecem
+                    para sempre.
+                </p>
+
+                <p>
+                    Reunimos tecnologia, informação e experiências
+                    em um único ambiente, proporcionando mais
+                    autonomia, organização e confiança a quem deseja
+                    explorar novos destinos.
+                </p>
+
+                <p>
+                    Independentemente do destino ou do estilo de viagem,
+                    acreditamos que todos merecem viver experiências
+                    inesquecíveis.
+                </p>
+
+                <a class="sobre-link" href="#diferenciais">
+                    Conheça nossa plataforma
+                    <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+
+            </div>
+
+            <figure class="quem-somos-imagem sobre-revelar">
+
+                <div class="sobre-moldura">
+
+                    <img
+                        src="../image/destinos/lencois-maranhenses.jpg"
+                        alt="Paisagem natural dos Lençóis Maranhenses"
+                        loading="lazy"
+                        decoding="async"
+                    >
+
+                </div>
+
+                <figcaption class="imagem-destaque">
+
+                    <i class="fa-solid fa-earth-americas" aria-hidden="true"></i>
+
+                    <div>
+                        <strong>O mundo é feito de histórias.</strong>
+                        <span>Qual será a sua?</span>
+                    </div>
+
+                </figcaption>
+
+                <span class="sobre-local-foto">
+                    <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                    Lençóis Maranhenses, MA
+                </span>
+
+            </figure>
+
+        </section>
+
+
+        <!-- NOSSA HISTÓRIA -->
+
+        <section class="historia sobre-secao" id="nossaHistoria">
+
+            <header class="secao-centralizada sobre-revelar">
+
+                <span class="subtitulo">
+                    De uma ideia a novas possibilidades
+                </span>
+
+                <h2>Nossa história.</h2>
+
+                <p>
+                    Toda grande jornada começa com uma ideia.
+                    A nossa nasceu da vontade de fazer diferente.
+                </p>
+
+            </header>
+
+            <ol class="historia-grid">
+
+                <li class="historia-card sobre-revelar">
+
+                    <div class="historia-icone">
+                        <i class="fa-regular fa-lightbulb" aria-hidden="true"></i>
+                    </div>
+
+                    <div class="historia-card-conteudo">
+
+                        <h3>O início de tudo</h3>
+
+                        <p>
+                            Identificamos a necessidade de reunir
+                            informações sobre viagens em um ambiente
+                            mais simples, organizado e acessível.
+                        </p>
+
+                    </div>
+
+                </li>
+
+                <li class="historia-card sobre-revelar">
+
+                    <div class="historia-icone">
+                        <i class="fa-solid fa-laptop-code" aria-hidden="true"></i>
+                    </div>
+
+                    <div class="historia-card-conteudo">
+
+                        <h3>Transformando ideias</h3>
+
+                        <p>
+                            Nasceu o TripInsight, unindo tecnologia,
+                            planejamento e experiências de viagem.
+                        </p>
+
+                    </div>
+
+                </li>
+
+                <li class="historia-card sobre-revelar">
+
+                    <div class="historia-icone">
+                        <i class="fa-solid fa-people-group" aria-hidden="true"></i>
+                    </div>
+
+                    <div class="historia-card-conteudo">
+
+                        <h3>Conectando pessoas</h3>
+
+                        <p>
+                            Criamos um espaço para descobrir destinos,
+                            organizar aventuras e compartilhar histórias.
+                        </p>
+
+                    </div>
+
+                </li>
+
+                <li class="historia-card sobre-revelar">
+
+                    <div class="historia-icone">
+                        <i class="fa-solid fa-plane-departure" aria-hidden="true"></i>
+                    </div>
+
+                    <div class="historia-card-conteudo">
+
+                        <h3>O próximo capítulo</h3>
+
+                        <p>
+                            Nossa jornada continua: queremos evoluir,
+                            ouvir nossa comunidade e transformar
+                            novas ideias em melhorias.
+                        </p>
+
+                    </div>
+
+                </li>
+
+            </ol>
+
+        </section>
+
+
+        <!-- DIFERENCIAIS DO TRIPINSIGHT -->
+
+        <section class="diferenciais sobre-secao" id="diferenciais">
+
+            <header class="secao-centralizada sobre-revelar">
+
+                <span class="subtitulo">
+                    Conheça a plataforma
+                </span>
+
+                <h2>
+                    Da inspiração à
+                    <span>próxima viagem.</span>
                 </h2>
 
                 <p>
-                    O TripInsight nasceu com o propósito de
-                    transformar a maneira como as pessoas
-                    descobrem, planejam e vivenciam suas viagens.
+                    Três formas de tornar sua jornada mais organizada,
+                    consciente e conectada.
                 </p>
 
-                <p>
-                    Acreditamos que viajar vai muito além de
-                    conhecer novos lugares. É descobrir culturas,
-                    superar desafios, criar conexões e colecionar
-                    memórias que permanecem para sempre.
-                </p>
+            </header>
 
-                <p>
-                    Nossa plataforma reúne tecnologia, informação
-                    e experiências em um único ambiente,
-                    proporcionando aos viajantes mais autonomia,
-                    organização e confiança para explorar
-                    novos destinos.
-                </p>
+            <div class="diferenciais-grid">
 
-                <p>
-                    Independentemente do destino ou do estilo
-                    de viagem, acreditamos que todos merecem
-                    viver experiências inesquecíveis.
-                </p>
+                <article class="diferencial-cartao sobre-revelar">
+
+                    <div class="diferencial-visual diferencial-visual-destinos">
+
+                        <img
+                            src="../image/destinos/gramado.jpg"
+                            alt=""
+                            loading="lazy"
+                            decoding="async"
+                        >
+
+                        <span class="diferencial-icone">
+                            <i class="fa-solid fa-map-location-dot" aria-hidden="true"></i>
+                        </span>
+
+                    </div>
+
+                    <div class="diferencial-texto">
+
+                        <h3>Explore novos destinos</h3>
+
+                        <p>
+                            Descubra lugares pelo Brasil, conheça
+                            atrações, melhores épocas e informações
+                            para escolher sua próxima aventura.
+                        </p>
+
+                        <a class="sobre-link" href="destinos.html">
+                            Explorar destinos
+                            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <article class="diferencial-cartao sobre-revelar">
+
+                    <div class="diferencial-visual diferencial-visual-plano" aria-hidden="true">
+
+                        <div class="sobre-plano-ilustracao">
+
+                            <div class="plano-topo">
+                                <i class="fa-solid fa-wallet"></i>
+                                <span>Meu planejamento</span>
+                            </div>
+
+                            <div class="plano-linha">
+                                <i class="fa-solid fa-plane"></i>
+                                <span>Transporte</span>
+                                <b></b>
+                            </div>
+
+                            <div class="plano-linha">
+                                <i class="fa-solid fa-bed"></i>
+                                <span>Hospedagem</span>
+                                <b></b>
+                            </div>
+
+                            <div class="plano-linha">
+                                <i class="fa-solid fa-utensils"></i>
+                                <span>Alimentação</span>
+                                <b></b>
+                            </div>
+
+                        </div>
+
+                        <span class="diferencial-icone">
+                            <i class="fa-solid fa-chart-pie"></i>
+                        </span>
+
+                    </div>
+
+                    <div class="diferencial-texto">
+
+                        <h3>Planeje com mais confiança</h3>
+
+                        <p>
+                            Organize seus planos de viagem, acompanhe
+                            os gastos e compare estimativas com os
+                            valores das experiências compartilhadas.
+                        </p>
+
+                        <a class="sobre-link" href="dashboard.html">
+                            Meu TripInsight
+                            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+
+                    </div>
+
+                </article>
+
+
+                <article class="diferencial-cartao sobre-revelar">
+
+                    <div class="diferencial-visual diferencial-visual-experiencias">
+
+                        <img
+                            src="../image/destinos/porto-de-galinhas.jpg"
+                            alt=""
+                            loading="lazy"
+                            decoding="async"
+                        >
+
+                        <span class="diferencial-icone">
+                            <i class="fa-regular fa-comments" aria-hidden="true"></i>
+                        </span>
+
+                    </div>
+
+                    <div class="diferencial-texto">
+
+                        <h3>Aprenda com outros viajantes</h3>
+
+                        <p>
+                            Conheça relatos, avaliações e experiências
+                            compartilhadas pela comunidade e encontre
+                            inspiração para a sua própria história.
+                        </p>
+
+                        <a class="sobre-link" href="experiencias.html">
+                            Ver experiências
+                            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+
+                    </div>
+
+                </article>
 
             </div>
 
@@ -195,129 +462,15 @@
 
         <section class="frase-institucional">
 
-            <i class="fa-solid fa-quote-left"
-               aria-hidden="true"></i>
+            <div class="frase-conteudo sobre-revelar">
 
-            <blockquote>
+                <i class="fa-solid fa-quote-left" aria-hidden="true"></i>
 
-                Viajar não é apenas chegar a um destino.
-                É descobrir novas possibilidades em cada
-                etapa do caminho.
-
-            </blockquote>
-
-            <span>ESSÊNCIA TRIPINSIGHT</span>
-
-        </section>
-
-
-        <!-- NOSSA HISTÓRIA -->
-
-        <section class="historia" id="nossaHistoria">
-
-            <div class="secao-centralizada">
-
-                <span class="subtitulo">
-                    DE UMA IDEIA A NOVAS POSSIBILIDADES
-                </span>
-
-                <h2>Nossa história.</h2>
-
-                <p>
-                    Toda grande jornada começa com uma ideia.
-                    A nossa nasceu da vontade de fazer diferente.
-                </p>
-
-            </div>
-
-            <div class="historia-grid">
-
-                <article class="historia-card">
-
-                    <span class="historia-numero">01</span>
-
-                    <div class="historia-icone">
-
-                        <i class="fa-regular fa-lightbulb"
-                           aria-hidden="true"></i>
-
-                    </div>
-
-                    <h3>O início de tudo</h3>
-
-                    <p>
-                        Identificamos a necessidade de reunir
-                        informações sobre viagens em um ambiente
-                        mais simples, organizado e acessível.
-                    </p>
-
-                </article>
-
-
-                <article class="historia-card">
-
-                    <span class="historia-numero">02</span>
-
-                    <div class="historia-icone">
-
-                        <i class="fa-solid fa-laptop-code"
-                           aria-hidden="true"></i>
-
-                    </div>
-
-                    <h3>Transformando ideias</h3>
-
-                    <p>
-                        A partir dessa proposta, nasceu o
-                        TripInsight, unindo tecnologia,
-                        planejamento e experiências de viagem.
-                    </p>
-
-                </article>
-
-
-                <article class="historia-card">
-
-                    <span class="historia-numero">03</span>
-
-                    <div class="historia-icone">
-
-                        <i class="fa-solid fa-people-group"
-                           aria-hidden="true"></i>
-
-                    </div>
-
-                    <h3>Conectando pessoas</h3>
-
-                    <p>
-                        Criamos um espaço onde viajantes podem
-                        descobrir destinos, organizar aventuras
-                        e compartilhar suas próprias histórias.
-                    </p>
-
-                </article>
-
-
-                <article class="historia-card">
-
-                    <span class="historia-numero">04</span>
-
-                    <div class="historia-icone">
-
-                        <i class="fa-solid fa-rocket"
-                           aria-hidden="true"></i>
-
-                    </div>
-
-                    <h3>O próximo capítulo</h3>
-
-                    <p>
-                        Nossa jornada continua. Queremos evoluir,
-                        ouvir nossa comunidade e transformar
-                        novas ideias em melhorias.
-                    </p>
-
-                </article>
+                <blockquote>
+                    Viajar não é apenas chegar a um destino.
+                    É descobrir novas possibilidades em cada
+                    etapa do caminho.
+                </blockquote>
 
             </div>
 
@@ -326,13 +479,11 @@
 
         <!-- MISSÃO, VISÃO E VALORES -->
 
-        <section class="identidade" id="identidade">
+        <section class="identidade sobre-secao" id="identidade">
 
-            <div class="secao-centralizada">
+            <header class="secao-centralizada sobre-revelar">
 
-                <span class="subtitulo">
-                    O QUE NOS DEFINE
-                </span>
+                <span class="subtitulo">O que nos define</span>
 
                 <h2>Nossa identidade.</h2>
 
@@ -341,17 +492,14 @@
                     e inspiram cada etapa da nossa evolução.
                 </p>
 
-            </div>
+            </header>
 
             <div class="identidade-grid">
 
-                <article class="identidade-card">
+                <article class="identidade-card sobre-revelar">
 
                     <div class="identidade-icone">
-
-                        <i class="fa-solid fa-bullseye"
-                           aria-hidden="true"></i>
-
+                        <i class="fa-solid fa-bullseye" aria-hidden="true"></i>
                     </div>
 
                     <h3>Nossa missão</h3>
@@ -359,20 +507,16 @@
                     <p>
                         Simplificar o planejamento de viagens,
                         conectar pessoas a novos destinos e
-                        proporcionar experiências mais
-                        acessíveis, organizadas e inspiradoras.
+                        proporcionar experiências mais acessíveis,
+                        organizadas e inspiradoras.
                     </p>
 
                 </article>
 
-
-                <article class="identidade-card">
+                <article class="identidade-card sobre-revelar">
 
                     <div class="identidade-icone">
-
-                        <i class="fa-regular fa-eye"
-                           aria-hidden="true"></i>
-
+                        <i class="fa-regular fa-eye" aria-hidden="true"></i>
                     </div>
 
                     <h3>Nossa visão</h3>
@@ -386,14 +530,10 @@
 
                 </article>
 
-
-                <article class="identidade-card">
+                <article class="identidade-card sobre-revelar">
 
                     <div class="identidade-icone">
-
-                        <i class="fa-regular fa-heart"
-                           aria-hidden="true"></i>
-
+                        <i class="fa-regular fa-heart" aria-hidden="true"></i>
                     </div>
 
                     <h3>Nossos valores</h3>
@@ -413,12 +553,36 @@
 
         <!-- O QUE NOS MOVE -->
 
-        <section class="proposito" id="proposito">
+        <section class="proposito sobre-secao" id="proposito">
 
-            <div class="proposito-conteudo">
+            <div class="proposito-imagem sobre-revelar">
+
+                <img
+                    src="../image/destinos/foz-do-iguacu.jpg"
+                    alt="Paisagem das Cataratas do Iguaçu"
+                    loading="lazy"
+                    decoding="async"
+                >
+
+                <div class="proposito-imagem-texto">
+
+                    <span>
+                        <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                        Foz do Iguaçu, PR
+                    </span>
+
+                    <strong>
+                        Existem novos caminhos esperando por você.
+                    </strong>
+
+                </div>
+
+            </div>
+
+            <div class="proposito-conteudo sobre-revelar">
 
                 <span class="subtitulo">
-                    ACREDITAMOS EM NOVAS POSSIBILIDADES
+                    Acreditamos em novas possibilidades
                 </span>
 
                 <h2>O que nos move.</h2>
@@ -434,90 +598,63 @@
                     <article class="proposito-item">
 
                         <div class="proposito-icone">
-
-                            <i class="fa-regular fa-compass"
-                               aria-hidden="true"></i>
-
+                            <i class="fa-regular fa-compass" aria-hidden="true"></i>
                         </div>
 
                         <div>
-
                             <h3>Liberdade para explorar</h3>
-
                             <p>
-                                Cada pessoa merece descobrir
-                                novos lugares à sua maneira.
+                                Cada pessoa merece descobrir novos
+                                lugares à sua maneira.
                             </p>
-
                         </div>
 
                     </article>
 
-
                     <article class="proposito-item">
 
                         <div class="proposito-icone">
-
-                            <i class="fa-solid fa-users"
-                               aria-hidden="true"></i>
-
+                            <i class="fa-solid fa-users" aria-hidden="true"></i>
                         </div>
 
                         <div>
-
                             <h3>Conexões verdadeiras</h3>
-
                             <p>
-                                Experiências compartilhadas
-                                podem inspirar novas jornadas.
+                                Experiências compartilhadas podem
+                                inspirar novas jornadas.
                             </p>
-
                         </div>
 
                     </article>
 
-
                     <article class="proposito-item">
 
                         <div class="proposito-icone">
-
-                            <i class="fa-solid fa-universal-access"
-                               aria-hidden="true"></i>
-
+                            <i class="fa-solid fa-universal-access" aria-hidden="true"></i>
                         </div>
 
                         <div>
-
                             <h3>Acessibilidade para todos</h3>
-
                             <p>
-                                A tecnologia deve aproximar
-                                pessoas, não criar barreiras.
+                                A tecnologia deve aproximar pessoas,
+                                não criar barreiras.
                             </p>
-
                         </div>
 
                     </article>
 
-
                     <article class="proposito-item">
 
                         <div class="proposito-icone">
-
-                            <i class="fa-solid fa-arrow-trend-up"
-                               aria-hidden="true"></i>
-
+                            <i class="fa-solid fa-arrow-trend-up" aria-hidden="true"></i>
                         </div>
 
                         <div>
-
                             <h3>Evolução constante</h3>
-
                             <p>
                                 Ouvimos, aprendemos e buscamos
                                 melhorar continuamente.
                             </p>
-
                         </div>
 
                     </article>
@@ -526,87 +663,55 @@
 
             </div>
 
-            <div class="proposito-imagem">
-
-                <img
-                    src="../image/destinos/foz-do-iguacu.jpg"
-                    alt="Paisagem das Cataratas do Iguaçu"
-                    loading="lazy"
-                >
-
-                <div class="proposito-imagem-texto">
-
-                    <span>DESCUBRA O EXTRAORDINÁRIO</span>
-
-                    <strong>
-                        Existem novos caminhos esperando por você.
-                    </strong>
-
-                </div>
-
-            </div>
-
         </section>
 
 
-        <!-- COMPROMISSO -->
+        <!-- NOSSO COMPROMISSO -->
 
-        <section class="compromisso">
+        <section class="compromisso sobre-secao">
 
-            <div class="compromisso-conteudo">
+            <div class="compromisso-conteudo sobre-revelar">
 
                 <div class="compromisso-icone">
-
-                    <i class="fa-regular fa-handshake"
-                       aria-hidden="true"></i>
-
+                    <i class="fa-regular fa-handshake" aria-hidden="true"></i>
                 </div>
 
-                <span class="subtitulo">
-                    VOCÊ FAZ PARTE DESSA JORNADA
-                </span>
+                <div>
 
-                <h2>Nosso compromisso com você.</h2>
+                    <span class="subtitulo">
+                        Você faz parte dessa jornada
+                    </span>
 
-                <p>
-                    Queremos construir uma comunidade onde
-                    cada viajante possa encontrar inspiração,
-                    compartilhar suas histórias e descobrir
-                    novas possibilidades.
-                </p>
+                    <h2>Nosso compromisso com você.</h2>
 
-                <p>
-                    Sua opinião é fundamental para nossa
-                    evolução. Por isso, estamos sempre
-                    abertos a sugestões, avaliações e
-                    novas ideias.
-                </p>
+                    <p>
+                        Queremos construir uma comunidade onde cada
+                        viajante possa encontrar inspiração, compartilhar
+                        suas histórias e descobrir novas possibilidades.
+                        Sua opinião é fundamental para nossa evolução.
+                    </p>
 
-                <strong>
-                    Afinal, grandes jornadas são construídas juntos.
-                </strong>
+                    <strong>
+                        Afinal, grandes jornadas são construídas juntos.
+                    </strong>
 
-                <div class="compromisso-acoes">
+                    <div class="compromisso-acoes">
 
-                    <a href="index.html#contato"
-                       class="botao-principal">
+                        <a href="index.html#contato" class="sobre-botao sobre-botao-azul">
 
-                        <i class="fa-regular fa-envelope"
-                           aria-hidden="true"></i>
+                            <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+                            Fale conosco
 
-                        Fale conosco
+                        </a>
 
-                    </a>
+                        <a href="destinos.html" class="sobre-botao sobre-botao-contorno">
 
-                    <a href="destinos.html"
-                       class="botao-secundario">
+                            Explorar destinos
+                            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
 
-                        Explorar destinos
+                        </a>
 
-                        <i class="fa-solid fa-arrow-right"
-                           aria-hidden="true"></i>
-
-                    </a>
+                    </div>
 
                 </div>
 
@@ -615,48 +720,48 @@
         </section>
 
 
-        <!-- CHAMADA FINAL -->
+        <!-- ENCERRAMENTO CINEMATOGRÁFICO -->
 
-        <section class="chamada-final">
+        <section class="chamada-final" aria-labelledby="tituloChamada">
 
-            <i class="fa-solid fa-plane"
-               aria-hidden="true"></i>
+            <div class="chamada-foto" aria-hidden="true"></div>
 
-            <h2>
-                O próximo capítulo é seu.
-            </h2>
+            <div class="chamada-rota" aria-hidden="true">
+                <i class="fa-solid fa-plane"></i>
+            </div>
 
-            <p>
-                Descubra. Planeje. Explore. Viva.
-            </p>
+            <div class="chamada-conteudo sobre-revelar">
 
-            <a href="index.html"
-               class="botao-chamada">
+                <h2 id="tituloChamada">
+                    O próximo capítulo é seu.
+                </h2>
 
-                Continue sua jornada
+                <p>Descubra. Planeje. Explore. Viva.</p>
 
-                <i class="fa-solid fa-arrow-right"
-                   aria-hidden="true"></i>
+                <a href="index.html" class="sobre-botao sobre-botao-claro">
 
-            </a>
+                    Continue sua jornada
+                    <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+
+                </a>
+
+            </div>
 
         </section>
 
     </main>
 
 
-    <!-- RODAPÉ -->
-
-    
-
-
     <!-- SCRIPTS COMPARTILHADOS -->
 
     <script src="../JS/header.js"></script>
-
     <script src="../JS/avisos.js"></script>
+    <script src="../JS/rodape.js"></script>
 
-<script src="../JS/rodape.js"></script>
+    <!-- ANIMAÇÕES DA PÁGINA -->
+
+    <script src="../JS/sobre.js" defer></script>
+
 </body>
 
 </html>
