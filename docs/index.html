@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Conheça o TripInsight, sua plataforma de planejamento de viagens.">
+
+    <title>TripInsight | Sua próxima aventura</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+            background: radial-gradient(
+                ellipse at top right,
+                #2563eb,
+                #102b50 55%,
+                #07182f
+            );
+            color: #ffffff;
+        }
+
+        main {
+            max-width: 800px;
+            text-align: center;
+            animation: entrada .8s ease both;
+        }
+
+        h1 {
+            font-size: clamp(3rem, 10vw, 6rem);
+            letter-spacing: -3px;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            font-size: clamp(1.3rem, 4vw, 2rem);
+            color: #93c5fd;
+            margin-bottom: 24px;
+        }
+
+        p {
+            color: #dbeafe;
+            font-size: 1.05rem;
+            line-height: 1.8;
+            max-width: 580px;
+            margin: 0 auto 35px;
+        }
+
+        a {
+            display: inline-block;
+            background: #ffffff;
+            color: #1d4ed8;
+            padding: 17px 35px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: .3s;
+        }
+
+        a:hover {
+            background: #dbeafe;
+            transform: translateY(-4px);
+        }
+
+        a:focus-visible {
+            outline: 3px solid #93c5fd;
+            outline-offset: 5px;
+        }
+
+        @keyframes entrada {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            main {
+                animation: none;
+            }
+
+            a {
+                transition: none;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <main>
+
+        <h1>✈ TripInsight</h1>
+
+        <h2>Sua próxima aventura começa aqui.</h2>
+
+        <p>
+            Descubra destinos incríveis, planeje suas viagens,
+            organize seus gastos e compartilhe experiências
+            com outros viajantes.
+        </p>
+
+        <a href="https://tripinsight-pfvs.onrender.com">
+            Acessar TripInsight →
+        </a>
+
+    </main>
+
+</body>
+
+</html>
