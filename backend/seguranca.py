@@ -19,6 +19,7 @@ from sqlalchemy.orm import Session
 from starlette.middleware.base import BaseHTTPMiddleware
 
 from database import SessionLocal
+from storage_tripinsight import usar_storage_remoto, salvar_remoto, remover_remoto
 from models import SessaoUsuario, TentativaSeguranca, Usuario
 
 
@@ -669,7 +670,12 @@ def validar_e_salvar_imagem(
             if not str(destino_final).startswith(str(pasta_destino)):
                 raise HTTPException(status_code=400, detail="Caminho de destino inválido.")
 
-            img_limpa.save(destino_final, format=formato_save, **save_kwargs)
+            if usar_storage_remoto():
+                saida = BytesIO()
+                img_limpa.save(saida, format=formato_save, **save_kwargs)
+                salvar_remoto(f"{subpasta}/{nome_seguro}", saida.getvalue())
+            else:
+                img_limpa.save(destino_final, format=formato_save, **save_kwargs)
     except HTTPException:
         raise
     except Exception:
@@ -687,9 +693,12 @@ def remover_arquivo_upload_seguro(caminho_relativo: str | None):
     caminho_limpo = str(caminho_relativo).replace("\\", "/").lstrip("/")
     if not caminho_limpo.startswith("uploads/"):
         return
+    if usar_storage_remoto():
+        remover_remoto(caminho_limpo)
+        return
     raiz_uploads = PASTA_UPLOADS.resolve()
     alvo = (BASE_DIR / caminho_limpo).resolve()
-    if str(alvo).startswith(str(raiz_uploads)) and alvo.is_file():
+    if alvo.is_relative_to(raiz_uploads) and alvo.is_file():
         try:
             alvo.unlink()
         except OSError:

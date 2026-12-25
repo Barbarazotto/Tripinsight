@@ -119,6 +119,13 @@ from threading import Lock, BoundedSemaphore
 from time import monotonic
 import logging
 
+from storage_tripinsight import (
+    router as storage_router,
+    usar_storage_remoto,
+    agendar_exclusao_upload,
+    proteger_fila,
+)
+
 from seguranca import (
     IS_PRODUCAO,
     MiddlewareCabecalhosSeguranca,
@@ -194,11 +201,14 @@ PASTA_FOTOS_EXPERIENCIAS = PASTA_UPLOADS / "experiencias"
 os.makedirs(PASTA_FOTOS, exist_ok=True)
 os.makedirs(PASTA_FOTOS_EXPERIENCIAS, exist_ok=True)
 
-app.mount(
-    "/uploads",
-    StaticFiles(directory=str(PASTA_UPLOADS)),
-    name="uploads"
-)
+if usar_storage_remoto():
+    app.include_router(storage_router)
+else:
+    app.mount(
+        "/uploads",
+        StaticFiles(directory=str(PASTA_UPLOADS)),
+        name="uploads"
+    )
 
 for _rota_static, _pasta_static in [
     ("/frontend", RAIZ_PROJETO / "frontend"),
@@ -221,6 +231,7 @@ for _rota_static, _pasta_static in [
 # =====================================================
 
 executar_migracoes(engine)
+proteger_fila(engine)
 
 
 def get_db():
@@ -1735,6 +1746,9 @@ def excluir_minha_conta(
         if getattr(exp, "imagem_url", None):
             caminhos_para_remover.append(exp.imagem_url)
 
+    for caminho in caminhos_para_remover:
+        agendar_exclusao_upload(db, caminho)
+
     usuario_id_log = usuario_atual.id
     revogar_todas_sessoes_usuario(usuario_id_log, db)
     db.delete(usuario_atual)
@@ -2203,9 +2217,15 @@ def atualizar_foto(
         request=request
     )
 
-    usuario.foto_perfil = caminho_novo
-
-    db.commit()
+    try:
+        usuario.foto_perfil = caminho_novo
+        if foto_anterior != caminho_novo:
+            agendar_exclusao_upload(db, foto_anterior)
+        db.commit()
+    except Exception:
+        db.rollback()
+        remover_arquivo_upload_seguro(caminho_novo)
+        raise
 
     db.refresh(usuario)
 
@@ -2234,12 +2254,11 @@ def remover_foto(
 
     usuario = buscar_usuario(usuario_id, db)
 
-    if usuario.foto_perfil:
-        remover_arquivo_upload_seguro(usuario.foto_perfil)
-
+    foto_anterior = usuario.foto_perfil
+    agendar_exclusao_upload(db, foto_anterior)
     usuario.foto_perfil = None
-
     db.commit()
+    remover_arquivo_upload_seguro(foto_anterior)
 
     return {
         "mensagem": "Foto de perfil removida com sucesso!",
@@ -3449,9 +3468,16 @@ def enviar_foto_experiencia(
         request=request
     )
 
-    experiencia.imagem_url = caminho_novo
-    experiencia.data_atualizacao = datetime.utcnow()
-    db.commit()
+    try:
+        experiencia.imagem_url = caminho_novo
+        experiencia.data_atualizacao = datetime.utcnow()
+        if foto_anterior != caminho_novo:
+            agendar_exclusao_upload(db, foto_anterior)
+        db.commit()
+    except Exception:
+        db.rollback()
+        remover_arquivo_upload_seguro(caminho_novo)
+        raise
     db.refresh(experiencia)
 
     if foto_anterior and foto_anterior != caminho_novo:
@@ -3477,12 +3503,12 @@ def remover_foto_experiencia(
     if experiencia.usuario_id != usuario_atual.id:
         garantir_mesmo_usuario(experiencia.usuario_id, usuario_atual, request)
 
-    if getattr(experiencia, "imagem_url", None):
-        remover_arquivo_upload_seguro(experiencia.imagem_url)
-
+    foto_anterior = getattr(experiencia, "imagem_url", None)
+    agendar_exclusao_upload(db, foto_anterior)
     experiencia.imagem_url = None
     experiencia.data_atualizacao = datetime.utcnow()
     db.commit()
+    remover_arquivo_upload_seguro(foto_anterior)
 
     return {
         "mensagem": "Imagem removida da experiência.",
@@ -3588,6 +3614,7 @@ def excluir_experiencia(
         synchronize_session=False
     )
 
+    agendar_exclusao_upload(db, caminho_foto)
     db.delete(experiencia)
 
     db.commit()
