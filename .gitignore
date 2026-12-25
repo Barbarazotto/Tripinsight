@@ -28,3 +28,7 @@ backend/uploads/
 .venv/
 venv/
 __pycache__/
+
+*.db
+*.db-wal
+*.db-shm

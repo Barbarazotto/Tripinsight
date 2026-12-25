@@ -10,3 +10,4 @@ httpx
 Pillow
 google-auth[requests]
 requests
+psycopg[binary]>=3.2,<4

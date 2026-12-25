@@ -44,7 +44,7 @@ class Usuario(Base):
         Boolean,
         nullable=False,
         default=True,
-        server_default=text("1")
+        server_default=text("true")
     )
 
     consentimento_em = Column(
@@ -1046,7 +1046,7 @@ class EstimativaViagem(Base):
         Boolean,
         nullable=False,
         default=False,
-        server_default=text("0")
+        server_default=text("false")
     )
 
 
@@ -1056,7 +1056,7 @@ class EstimativaViagem(Base):
         Boolean,
         nullable=False,
         default=False,
-        server_default=text("0")
+        server_default=text("false")
     )
 
 
@@ -1204,7 +1204,7 @@ class EstimativaViagem(Base):
         Boolean,
         nullable=False,
         default=True,
-        server_default=text("1")
+        server_default=text("true")
     )
 
 
@@ -1564,7 +1564,7 @@ class IdentidadeSocial(Base):
         Boolean,
         nullable=False,
         default=False,
-        server_default=text("0")
+        server_default=text("false")
     )
 
     nome_provedor = Column(String(150), nullable=True)
