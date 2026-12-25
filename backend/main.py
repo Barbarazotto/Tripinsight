@@ -1697,6 +1697,15 @@ def excluir_minha_conta(
     usuario_atual: Usuario = Depends(obter_usuario_autenticado)
 ):
 
+    # Recarrega o usuario na sessao de banco desta rota.
+    usuario_atual = db.get(Usuario, usuario_atual.id)
+
+    if usuario_atual is None:
+        raise HTTPException(
+            status_code=401,
+            detail="Conta indisponivel. Entre novamente."
+        )
+
     if dados.confirmacao.strip().upper() != "EXCLUIR":
         raise HTTPException(
             status_code=422,
