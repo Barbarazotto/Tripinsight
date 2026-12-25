@@ -22,11 +22,16 @@ from sqlalchemy.exc import IntegrityError
 from dotenv import load_dotenv
 
 from email.message import EmailMessage
+from email.policy import SMTP
 from datetime import datetime, timedelta
 from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote, urlencode
+from urllib.request import Request as RequisicaoHTTP, urlopen
+from urllib.error import HTTPError, URLError
 
+import base64
+import json
 import smtplib
 import hashlib
 import secrets
@@ -1151,35 +1156,214 @@ def calcular_resumo_planejamentos(planejamentos):
 # ENVIO DE E-MAIL
 # =====================================================
 
-def enviar_email_recuperacao(destinatario, link, conta_social_sem_senha=False):
+logger_email = logging.getLogger("tripinsight.email")
 
-    smtp_host = os.getenv("SMTP_HOST")
 
-    smtp_port = int(
-        os.getenv("SMTP_PORT", "587")
-    )
+def obter_configuracao_email():
 
-    smtp_user = os.getenv("SMTP_USER")
+    gmail = {
+        "client_id": os.getenv("GMAIL_CLIENT_ID", "").strip(),
+        "client_secret": os.getenv("GMAIL_CLIENT_SECRET", "").strip(),
+        "refresh_token": os.getenv("GMAIL_REFRESH_TOKEN", "").strip(),
+        "remetente": os.getenv("GMAIL_SENDER", "").strip()
+    }
 
-    smtp_password = os.getenv(
-        "SMTP_PASSWORD", ""
-    ).replace(" ", "")
+    if (
+        IS_PRODUCAO
+        or os.getenv("RENDER", "").lower() == "true"
+        or any(gmail.values())
+    ):
 
-    email_from = os.getenv(
+        if not all(gmail.values()):
+
+            logger_email.error(
+                "Configuração da Gmail API incompleta."
+            )
+
+            raise RuntimeError(
+                "As configurações da Gmail API estão incompletas."
+            )
+
+        gmail["destinatario_contato"] = gmail["remetente"]
+
+        return "gmail", gmail
+
+    # SMTP para desenvolvimento local
+
+    smtp = {
+        "host": os.getenv("SMTP_HOST", "").strip(),
+        "usuario": os.getenv("SMTP_USER", "").strip(),
+        "senha": os.getenv("SMTP_PASSWORD", "").replace(" ", "")
+    }
+
+    smtp["remetente"] = os.getenv(
         "EMAIL_FROM",
-        smtp_user
+        smtp["usuario"]
+    ).strip()
+
+    smtp["destinatario_contato"] = smtp["usuario"]
+
+    if not all(smtp.values()):
+        raise RuntimeError(
+            "As configurações de e-mail estão incompletas."
+        )
+
+    smtp["porta"] = int(os.getenv("SMTP_PORT", "587"))
+
+    return "smtp", smtp
+
+
+def solicitar_json_google(url, corpo, cabecalhos, etapa):
+
+    requisicao = RequisicaoHTTP(
+        url,
+        data=corpo,
+        headers=cabecalhos,
+        method="POST"
     )
 
-    if not all([
-        smtp_host,
-        smtp_user,
-        smtp_password,
-        email_from
-    ]):
+    try:
+
+        with urlopen(requisicao, timeout=20) as resposta:
+            dados = json.load(resposta)
+
+    except HTTPError as erro:
+
+        logger_email.error(
+            "Gmail API: falha na etapa %s (HTTP %s).",
+            etapa,
+            erro.code
+        )
 
         raise RuntimeError(
-            "As configurações SMTP estão incompletas."
+            f"Falha na etapa {etapa} da Gmail API."
+        ) from None
+
+    except (URLError, TimeoutError, OSError, ValueError):
+
+        logger_email.error(
+            "Gmail API: falha na comunicação (%s).",
+            etapa
         )
+
+        raise RuntimeError(
+            f"Falha na comunicação com a Gmail API ({etapa})."
+        ) from None
+
+    if not isinstance(dados, dict):
+
+        raise RuntimeError(
+            "Resposta inválida da Gmail API."
+        )
+
+    return dados
+
+
+def enviar_mensagem_email(mensagem, modo, configuracao):
+
+    if modo == "gmail":
+
+        dados_token = solicitar_json_google(
+            "https://oauth2.googleapis.com/token",
+
+            urlencode({
+                "client_id": configuracao["client_id"],
+                "client_secret": configuracao["client_secret"],
+                "refresh_token": configuracao["refresh_token"],
+                "grant_type": "refresh_token"
+            }).encode("utf-8"),
+
+            {
+                "Content-Type": "application/x-www-form-urlencoded"
+            },
+
+            "autorizacao"
+        )
+
+        access_token = dados_token.get("access_token")
+
+        if not isinstance(access_token, str) or not access_token:
+
+            logger_email.error(
+                "Gmail API: token de acesso ausente."
+            )
+
+            raise RuntimeError(
+                "Não foi possível obter o token de acesso do Gmail."
+            )
+
+        mensagem_codificada = base64.urlsafe_b64encode(
+            mensagem.as_bytes(policy=SMTP)
+        ).decode("ascii")
+
+        usuario_gmail = quote(
+            configuracao["remetente"],
+            safe=""
+        )
+
+        resultado = solicitar_json_google(
+
+            f"https://gmail.googleapis.com/gmail/v1/users/{usuario_gmail}/messages/send",
+
+            json.dumps({
+                "raw": mensagem_codificada
+            }).encode("utf-8"),
+
+            {
+                "Authorization": f"Bearer {access_token}",
+                "Content-Type": "application/json"
+            },
+
+            "envio"
+        )
+
+        if not resultado.get("id"):
+
+            logger_email.error(
+                "Gmail API: envio sem confirmação."
+            )
+
+            raise RuntimeError(
+                "O Gmail não confirmou o envio."
+            )
+
+        return
+
+    # SMTP para ambiente local
+
+    contexto = ssl.create_default_context()
+
+    with smtplib.SMTP(
+        configuracao["host"],
+        configuracao["porta"],
+        timeout=20
+    ) as servidor:
+
+        servidor.ehlo()
+
+        servidor.starttls(context=contexto)
+
+        servidor.ehlo()
+
+        servidor.login(
+            configuracao["usuario"],
+            configuracao["senha"]
+        )
+
+        recusados = servidor.send_message(mensagem)
+
+        if recusados:
+
+            raise RuntimeError(
+                "O destinatário recusou a mensagem."
+            )
+
+
+def enviar_email_recuperacao(destinatario, link, conta_social_sem_senha=False):
+
+    modo, configuracao = obter_configuracao_email()
+
+    email_from = configuracao["remetente"]
 
     mensagem = EmailMessage()
 
@@ -1218,26 +1402,7 @@ Equipe TripInsight
         """
     )
 
-    contexto = ssl.create_default_context()
-
-    with smtplib.SMTP(
-        smtp_host,
-        smtp_port,
-        timeout=20
-    ) as servidor:
-
-        servidor.ehlo()
-
-        servidor.starttls(context=contexto)
-
-        servidor.ehlo()
-
-        servidor.login(
-            smtp_user,
-            smtp_password
-        )
-
-        servidor.send_message(mensagem)
+    enviar_mensagem_email(mensagem, modo, configuracao)
 
 
 # =====================================================
@@ -1829,7 +1994,7 @@ def recuperar_senha(
         db.commit()
 
         registrar_evento_seguranca(
-            "recuperacao_falha_smtp",
+            "recuperacao_falha_email",
             request=request,
             usuario_id=usuario.id,
             detalhe=type(erro).__name__,
@@ -5090,48 +5255,11 @@ def verificar_limite_contato(request: Request):
 
 def enviar_email_contato(dados: ContatoCreate):
 
-    smtp_host = os.getenv("SMTP_HOST")
+    modo, configuracao = obter_configuracao_email()
 
-    smtp_port = int(
-        os.getenv("SMTP_PORT", "587")
-    )
+    email_from = configuracao["remetente"]
 
-    smtp_user = os.getenv("SMTP_USER")
-
-    smtp_password = os.getenv(
-        "SMTP_PASSWORD", ""
-    ).replace(" ", "")
-
-    email_from = os.getenv(
-        "EMAIL_FROM",
-        smtp_user
-    )
-
-    # O destinatário será o mesmo e-mail
-    # utilizado na recuperação de senha.
-
-    email_destino = smtp_user
-
-
-    # VERIFICAR CONFIGURAÇÕES
-
-    if not all([
-
-        smtp_host,
-
-        smtp_user,
-
-        smtp_password,
-
-        email_from,
-
-        email_destino
-
-    ]):
-
-        raise RuntimeError(
-            "As configurações SMTP estão incompletas."
-        )
+    email_destino = configuracao["destinatario_contato"]
 
 
     # IDENTIFICAR CATEGORIA
@@ -5230,46 +5358,7 @@ Descubra. Planeje. Explore. Viva.
     )
 
 
-    # CONFIGURAR CONEXÃO SEGURA
-
-    contexto = ssl.create_default_context()
-
-
-    # ENVIAR E-MAIL
-
-    with smtplib.SMTP(
-
-        smtp_host,
-
-        smtp_port,
-
-        timeout=20
-
-    ) as servidor:
-
-        servidor.ehlo()
-
-        servidor.starttls(
-            context=contexto
-        )
-
-        servidor.ehlo()
-
-        servidor.login(
-
-            smtp_user,
-
-            smtp_password
-
-        )
-
-        recusados = servidor.send_message(email)
-
-        if recusados:
-
-            raise RuntimeError(
-                "O destinatário recusou a mensagem."
-            )
+    enviar_mensagem_email(email, modo, configuracao)
 
 
 # =====================================================
@@ -5362,7 +5451,7 @@ def enviar_contato(
 
 
         # Retornar sucesso somente após
-        # a aceitação da mensagem pelo SMTP.
+        # a aceitação da mensagem pelo serviço de e-mail.
 
         return ContatoResponse(
 
